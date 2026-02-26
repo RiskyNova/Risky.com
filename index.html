@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Risky Coffe Shope — Specialty Coffee & Cozy Vibes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f9f5f0;
+      color: #3d2b1f;
+      min-height: 100vh;
+    }
+
+    /* LOGIN (sama seperti sebelumnya, tapi gradient lebih soft) */
+    .login-container {
+      position: fixed; inset:0;
+      background: linear-gradient(135deg, #7a5c3d 0%, #b8976e 100%);
+      display: flex; align-items:center; justify-content:center;
+      z-index: 1000; transition: opacity 0.7s;
+    }
+    .login-box {
+      background: white; border-radius: 24px; padding: 3rem 2.5rem;
+      max-width: 440px; width:100%;
+      box-shadow: 0 25px 70px rgba(107,78,49,0.3);
+      animation: floatIn 0.9s forwards 0.2s;
+      transform: translateY(30px); opacity:0;
+    }
+    @keyframes floatIn { to { transform:translateY(0); opacity:1; } }
+    .login-box h2 { text-align:center; margin-bottom:2rem; color:#4a3728; font-size:2.2rem; font-weight:700; }
+    .form-group { margin-bottom:1.8rem; }
+    .form-group label { display:block; margin-bottom:0.6rem; color:#6b4e31; font-weight:500; }
+    input { width:100%; padding:16px; border:1px solid #d4b89f; border-radius:12px; font-size:1.05rem; transition:all 0.3s; }
+    input:focus { border-color:#a67c52; box-shadow:0 0 0 5px rgba(166,124,82,0.2); outline:none; }
+    .btn-login {
+      width:100%; padding:16px; background:linear-gradient(90deg, #a67c52, #c19a6b);
+      color:white; border:none; border-radius:12px; font-size:1.1rem; font-weight:600;
+      cursor:pointer; transition:all 0.3s;
+    }
+    .btn-login:hover { transform:translateY(-3px); box-shadow:0 12px 30px rgba(166,124,82,0.4); }
+
+    /* MAIN */
+    .main-content { display:none; padding:2rem 5%; background:#f9f5f0; }
+    header {
+      display:flex; justify-content:space-between; align-items:center;
+      margin-bottom:2.5rem; flex-wrap:wrap; gap:1.5rem;
+    }
+    .logo { font-size:2.5rem; font-weight:800; background:linear-gradient(90deg, #a67c52, #c19a6b); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .search-bar { flex:1; max-width:350px; }
+    .search-bar input { width:100%; padding:12px 16px; border:1px solid #d4b89f; border-radius:50px; font-size:1rem; }
+    .user-info { display:flex; align-items:center; gap:1.2rem; }
+    .btn-logout { padding:10px 20px; background:#8b5a2b; color:white; border:none; border-radius:50px; cursor:pointer; font-weight:500; transition:all 0.3s; }
+    .btn-logout:hover { background:#a16a3a; transform:translateY(-2px); }
+
+    .hero { 
+      text-align:center; margin-bottom:3rem; padding:4rem 2rem; 
+      background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80') center/cover no-repeat; 
+      border-radius:24px; color:white; text-shadow:0 2px 12px rgba(0,0,0,0.7);
+    }
+    .hero h1 { font-size:3.2rem; margin-bottom:0.5rem; font-weight:800; }
+    .hero p { font-size:1.4rem; opacity:0.95; }
+
+    .categories { display:flex; justify-content:center; gap:1rem; margin-bottom:2.5rem; flex-wrap:wrap; }
+    .cat-btn {
+      padding:10px 24px; background:#e6d9c6; color:#4a3728; border:none; border-radius:50px;
+      font-weight:600; cursor:pointer; transition:all 0.3s;
+    }
+    .cat-btn.active, .cat-btn:hover { background:#a67c52; color:white; transform:scale(1.05); }
+
+    .products-grid {
+      display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr));
+      gap:2.5rem;
+    }
+    .card {
+      background:white; border-radius:20px; overflow:hidden;
+      box-shadow:0 15px 40px rgba(107,78,49,0.12);
+      transition:all 0.4s ease; position:relative;
+    }
+    .card:hover { transform:translateY(-15px); box-shadow:0 30px 60px rgba(107,78,49,0.22); }
+    .card-img { width:100%; height:380px; object-fit:cover; transition:transform 0.5s; }
+    .card:hover .card-img { transform:scale(1.12); }
+    .badge { position:absolute; top:15px; right:15px; background:#c0392b; color:white; padding:8px 16px; border-radius:50px; font-size:0.85rem; font-weight:700; }
+    .card-body { padding:1.8rem; }
+    .card-title { font-size:1.35rem; font-weight:700; margin-bottom:0.6rem; color:#3d2b1f; }
+    .price { font-size:1.55rem; font-weight:700; color:#c0392b; margin:0.5rem 0; }
+    .card-actions { display:flex; gap:1rem; margin-top:1.2rem; }
+    .btn-detail { flex:1; padding:12px; background:#e6d9c6; color:#4a3728; border:none; border-radius:12px; font-weight:600; cursor:pointer; transition:all 0.3s; }
+    .btn-detail:hover { background:#d4c0a8; }
+    .btn-add { flex:2; padding:12px; background:#27ae60; color:white; border:none; border-radius:12px; font-weight:700; cursor:pointer; transition:all 0.3s; }
+    .btn-add:hover { background:#219653; transform:translateY(-3px); }
+
+    .order-now { text-align:center; margin:5rem 0; }
+    .btn-order-big {
+      padding:20px 70px; background:linear-gradient(90deg, #a67c52, #c19a6b);
+      color:white; border:none; border-radius:60px; font-size:1.5rem; font-weight:700;
+      cursor:pointer; box-shadow:0 12px 35px rgba(166,124,82,0.35); transition:all 0.4s;
+    }
+    .btn-order-big:hover { transform:scale(1.1); box-shadow:0 25px 60px rgba(166,124,82,0.5); }
+
+    @media (max-width:768px) {
+      .products-grid { grid-template-columns:1fr; }
+      .hero h1 { font-size:2.4rem; }
+      .categories { flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-container" id="loginScreen">
+  <div class="login-box">
+    <h2>Selamat Datang di Risky Coffe Shope</h2>
+    <div class="form-group">
+      <label>Username / Email</label>
+      <input type="text" id="username" placeholder="Username" value="admin" />
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="password" placeholder="Password" value="12345" />
+    </div>
+    <button class="btn-login" onclick="login()">Masuk Sekarang</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main-content" id="mainContent">
+  <header>
+    <div class="logo">Risky Coffe</div>
+    <div class="search-bar">
+      <input type="text" placeholder="Cari menu favoritmu..." id="searchInput" onkeyup="filterMenu()">
+    </div>
+    <div class="user-info">
+      <span id="userDisplay">Selamat datang, <strong>Guest</strong></span>
+      <button class="btn-logout" onclick="logout()">Keluar</button>
+    </div>
+  </header>
+
+  <div class="hero">
+    <h1>Risky Coffee Shope</h1>
+    <p>Specialty Brews • Cozy Vibes • Fresh Bites</p>
+  </div>
+
+  <div class="categories">
+    <button class="cat-btn active" onclick="filterCategory('all')">Semua</button>
+    <button class="cat-btn" onclick="filterCategory('hot')">Hot Drinks</button>
+    <button class="cat-btn" onclick="filterCategory('iced')">Iced Drinks</button>
+    <button class="cat-btn" onclick="filterCategory('noncoffee')">Non-Coffee</button>
+    <button class="cat-btn" onclick="filterCategory('bites')">Bites & Dessert</button>
+  </div>
+
+  <div class="products-grid" id="productsGrid">
+
+    <div class="card" data-category="hot" data-popular="true">
+      <div class="badge">Popular</div>
+      <img src="https://thumbs.dreamstime.com/b/close-up-coffee-cup-heart-shaped-latte-art-close-up-coffee-cup-heart-shaped-latte-art-great-creative-358088508.jpg" class="card-img" alt="Signature Latte Art">
+      <div class="card-body">
+        <div class="card-title">Signature Latte Art</div>
+        <div class="price">Rp 45.000</div>
+        <div class="card-actions">
+          <button class="btn-detail">Detail</button>
+          <button class="btn-add">+ Keranjang</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-category="hot">
+      <img src="https://media.gettyimages.com/id/1325991061/photo/matcha-latte-green-milk-foam-cup-on-wood-table-at-cafe-trendy-powered-tea-trend-from-japan.jpg?s=1024x1024&w=gi&k=20&c=FSnDb1lVfsT9Hp1s3qbvXv505LOSR10aGZDzbmwVqW4=" class="card-img" alt="Matcha Latte Premium">
+      <div class="card-body">
+        <div class="card-title">Matcha Latte Premium</div>
+        <div class="price">Rp 52.000</div>
+        <div class="card-actions">
+          <button class="btn-detail">Detail</button>
+          <button class="btn-add">+ Keranjang</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-category="iced">
+      <img src="https://images.pexels.com/photos/16550828/pexels-photo-16550828.jpeg?cs=srgb&dl=pexels-amar-16550828.jpg&fm=jpg" class="card-img" alt="Iced Cold Brew">
+      <div class="card-body">
+        <div class="card-title">Iced Cold Brew</div>
+        <div class="price">Rp 48.000</div>
+        <div class="card-actions">
+          <button class="btn-detail">Detail</button>
+          <button class="btn-add">+ Keranjang</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-category="hot" data-new="true">
+      <div class="badge" style="background:#27ae60;">New</div>
+      <img src="https://thumbs.dreamstime.com/b/close-up-shot-cup-coffee-heart-shaped-latte-art-resting-burlap-coaster-rustic-wooden-table-beans-scattered-around-402003158.jpg" class="card-img" alt="Caramel Hazelnut Latte">
+      <div class="card-body">
+        <div class="card-title">Caramel Hazelnut Latte</div>
+        <div class="price">Rp 52.000</div>
+        <div class="card-actions">
+          <button class="btn-detail">Detail</button>
+          <button class="btn-add">+ Keranjang</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-category="hot">
+      <img src="https://images.squarespace-cdn.com/content/v1/5e5be427805a63534f1344ad/25149a11-b755-4c7f-af05-82cbb7f979f9/Brewing-With-Dani-latte-art-at-home.jpg" class="card-img" alt="Vanilla Oat Latte">
+      <div class="card-body">
+        <div class="card-title">Vanilla Oat Latte</div>
+        <div class="price">Rp 49.000</div>
+        <div class="card-actions">
+          <button class="btn-detail">Detail</button>
+          <button class="btn-add">+ Keranjang</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-category="bites">
+      <img src="http://res.cloudinary.com/the-infatuation/image/upload/v1711476212/images/MZink-SF-Butter_Crumble-PastryBox-14_wmioxl.jpg" class="card-img" alt="Butter Croissant Fresh">
+      <div class="card-body">
+        <div class="card-title">Butter Croissant Fresh</div>
+        <div class="price">Rp 38.000</div>
+        <div class="card-actions">
+          <button class="btn-detail">Detail</button>
+          <button class="btn-add">+ Keranjang</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-category="bites">
+      <img src="https://supervalue.imgix.net/assets/Cafe-style-Smashed-Avocado-Toast-with-Poached-Eggs.jpg?w=800&h=600&ch=Width,DPR&fit=crop&auto=format%2C%20compress" class="card-img" alt="Avocado Toast Classic">
+      <div class="card-body">
+        <div class="card-title">Avocado Toast Classic</div>
+        <div class="price">Rp 65.000</div>
+        <div class="card-actions">
+          <button class="btn-detail">Detail</button>
+          <button class="btn-add">+ Keranjang</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-category="bites">
+      <img src="https://assets3.thrillist.com/v1/image/2842784/1200x600/scale;;webp=auto;jpeg_quality=85.jpg" class="card-img" alt="New York Cheesecake Slice">
+      <div class="card-body">
+        <div class="card-title">New York Cheesecake Slice</div>
+        <div class="price">Rp 58.000</div>
+        <div class="card-actions">
+          <button class="btn-detail">Detail</button>
+          <button class="btn-add">+ Keranjang</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tambah lebih banyak kalau mau, copy card di atas dan ganti src gambar + nama + harga -->
+
+  </div>
+
+  <div class="order-now">
+    <button class="btn-order-big" onclick="alert('Pesanan akan segera diproses! ☕✨')">Order Now & Nikmati</button>
+  </div>
+</div>
+
+<script>
+  function login() {
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value.trim();
+    if (username && password) {
+      document.getElementById('userDisplay').innerHTML = `Selamat datang, <strong>${username}</strong>`;
+      document.getElementById('loginScreen').style.opacity = '0';
+      setTimeout(() => {
+        document.getElementById('loginScreen').style.display = 'none';
+        document.getElementById('mainContent').style.display = 'block';
+      }, 600);
+    } else {
+      alert('Isi username dan password ya!');
+    }
+  }
+
+  function logout() {
+    document.getElementById('mainContent').style.display = 'none';
+    document.getElementById('loginScreen').style.display = 'flex';
+    setTimeout(() => { document.getElementById('loginScreen').style.opacity = '1'; }, 100);
+    document.getElementById('username').value = '';
+    document.getElementById('password').value = '';
+  }
+
+  document.getElementById('password').addEventListener('keypress', e => { if (e.key === 'Enter') login(); });
+
+  function filterCategory(cat) {
+    document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+
+    document.querySelectorAll('.card').forEach(card => {
+      card.style.display = (cat === 'all' || card.dataset.category === cat) ? 'block' : 'none';
+    });
+  }
+
+  function filterMenu() {
+    const input = document.getElementById('searchInput').value.toLowerCase();
+    document.querySelectorAll('.card').forEach(card => {
+      const title = card.querySelector('.card-title').textContent.toLowerCase();
+      card.style.display = title.includes(input) ? 'block' : 'none';
+    });
+  }
+</script>
+
+</body>
+</html>
